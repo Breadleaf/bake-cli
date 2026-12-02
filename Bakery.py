@@ -129,5 +129,12 @@ def local_install() -> bool:
     return True
 
 
+@b.target
+def gitclean() -> bool:
+    """clean using git clean -Xdi"""
+    _ = b.shell_strict("git clean -Xdi", interactive=True)
+    return True
+
+
 if __name__ == "__main__":
     b.compile()
